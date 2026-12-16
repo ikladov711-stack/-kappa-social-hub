@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090610">
+  <title>kappa | evade Rokori</title>
+  <style>
+    :root { color-scheme: dark; --purple:#b56cff; --violet:#7d2cff; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; overflow-x: hidden; color: #f7efff;
+      font-family: Inter, system-ui, Arial, sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(116,39,183,.32), transparent 48%),
+        radial-gradient(circle at 12% 75%, rgba(86,26,145,.20), transparent 28%),
+        radial-gradient(circle at 90% 55%, rgba(128,54,205,.17), transparent 30%),
+        linear-gradient(145deg,#08060d 0%,#130a20 52%,#08060d 100%);
+      display:grid; place-items:center; padding:90px 18px 50px;
+    }
+    body::before {
+      content:""; position:fixed; inset:0; pointer-events:none; opacity:.22;
+      background-image: radial-gradient(#d9b5ff 1px,transparent 1.5px);
+      background-size: 46px 46px;
+      mask-image:linear-gradient(to bottom,black,transparent 85%);
+    }
+    .lights {
+      position:fixed; z-index:3; top:0; left:0; width:100%; height:78px;
+      pointer-events:none; display:flex; justify-content:space-around; align-items:flex-start;
+      padding:0 2.5%;
+    }
+    .lights::before {
+      content:""; position:absolute; top:12px; left:-2%; width:104%; height:30px;
+      border-top:2px solid rgba(202,157,255,.5); border-radius:50%;
+      filter:drop-shadow(0 0 5px #a64cff);
+    }
+    .bulb {
+      position:relative; margin-top:25px; width:11px; height:17px; border-radius:50% 50% 45% 45%;
+      background:#c58aff; box-shadow:0 0 7px 3px #a64cff,0 0 18px 7px rgba(158,67,255,.7);
+      animation: twinkle 1.8s ease-in-out infinite alternate;
+    }
+    .bulb:nth-child(2n) { margin-top:32px; animation-delay:.5s; background:#e2c5ff; }
+    .bulb:nth-child(3n) { margin-top:38px; animation-delay:1s; }
+    @keyframes twinkle { from { opacity:.55; filter:brightness(.8); } to { opacity:1; filter:brightness(1.6); } }
+    .wrap { width:min(100%,520px); position:relative; z-index:1; }
+    .panel {
+      padding:34px 24px 25px; border:1px solid rgba(190,127,255,.32);
+      border-radius:26px; background:rgba(15,9,24,.78);
+      box-shadow:0 0 25px rgba(135,55,220,.16),0 0 70px rgba(114,34,189,.13),inset 0 0 28px rgba(151,76,225,.06);
+      backdrop-filter:blur(14px);
+    }
+    header { text-align:center; margin-bottom:28px; }
+    .avatar {
+      width:82px; height:82px; margin:0 auto 17px; border-radius:50%;
+      display:grid; place-items:center; font-size:30px; font-weight:900; letter-spacing:-2px;
+      color:#fff; background:linear-gradient(145deg,#c58aff,#54208a);
+      border:2px solid rgba(230,203,255,.8);
+      box-shadow:0 0 12px #a34cff,0 0 35px rgba(163,76,255,.7);
+    }
+    h1 { margin:0; font-size:clamp(30px,8vw,42px); letter-spacing:2px; text-shadow:0 0 12px #a64cff,0 0 28px rgba(166,76,255,.65); }
+    .sub { margin:8px 0 0; color:#c5a6e4; font-size:12px; letter-spacing:4px; text-transform:uppercase; }
+    .line { height:1px; margin:25px 0; background:linear-gradient(90deg,transparent,#a95bff,transparent); box-shadow:0 0 9px #a95bff; }
+    .links { display:grid; gap:14px; }
+    .link {
+      display:flex; align-items:center; gap:14px; padding:17px 18px; border-radius:15px;
+      text-decoration:none; color:#fff; background:linear-gradient(110deg,rgba(91,43,131,.38),rgba(34,20,49,.82));
+      border:1px solid rgba(188,133,239,.3);
+      box-shadow:inset 0 0 15px rgba(165,91,255,.05),0 0 0 rgba(170,90,255,0);
+      transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease;
+    }
+    .link:hover { transform:translateY(-3px); border-color:#c18aff; background:linear-gradient(110deg,rgba(119,55,171,.52),rgba(43,24,62,.92)); box-shadow:0 0 12px rgba(178,101,255,.55),0 0 30px rgba(132,53,205,.24); }
+    .icon { width:38px; height:38px; flex:0 0 38px; border-radius:11px; display:grid; place-items:center; background:rgba(177,111,255,.16); color:#d8b5ff; font-size:20px; }
+    .label { font-weight:700; font-size:16px; }
+    .hint { display:block; margin-top:3px; color:#b99dcc; font-size:11px; }
+    .arrow { margin-left:auto; color:#d4b0ff; font-size:20px; }
+    footer { text-align:center; margin-top:25px; color:#806b94; font-size:10px; letter-spacing:3px; }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation:none!important; transition:none!important; } }
+  </style>
+</head>
+<body>
+  <div class="lights" aria-hidden="true">
+    <i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
+    <i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
+    <i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
+    <i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
+  </div>
+  <main class="wrap">
+    <section class="panel">
+      <header>
+        <div class="avatar">K</div>
+        <h1>kappa</h1>
+        <p class="sub">evade · rokori</p>
+      </header>
+      <div class="line"></div>
+      <nav class="links" aria-label="Мои социальные сети">
+        <a class="link" href="https://discord.gg/bVjA6cqU" target="_blank" rel="noopener noreferrer">
+          <span class="icon">◈</span>
+          <span><span class="label">Discord</span><span class="hint">Мой Discord-сервер</span></span>
+          <span class="arrow">↗</span>
+        </a>
+        <a class="link" href="https://www.rokori.com/users/24791/profile" target="_blank" rel="noopener noreferrer">
+          <span class="icon">✦</span>
+          <span><span class="label">Rokori</span><span class="hint">Мой профиль</span></span>
+          <span class="arrow">↗</span>
+        </a>
+      </nav>
+      <footer>BLACK × PURPLE · SOCIAL HUB</footer>
+    </section>
+  </main>
+</body>
+</html>
